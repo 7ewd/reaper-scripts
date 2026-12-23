@@ -1,0 +1,5 @@
+# スクリプトとREADME以外（音声・プロジェクトなど）は載せない
+*
+!.gitignore
+!README.md
+!*.lua
