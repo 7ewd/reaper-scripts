@@ -1,14 +1,30 @@
--- @description Quantize split notes (selected media items) to grid
+-- @description quantize selected items
+-- @author 7ewd
 -- @version 3.1
 -- @about
+--   # quantize selected items
+--
+--   Moves the edges of items that are already split into single notes or syllables to the nearest grid lines.
+--
+--   - The edge shared by two neighbouring items moves as one, so no gaps or extra overlaps appear.
+--   - Crossfades made when splitting keep their length.
+--   - Items are time-stretched to their new length, keeping their pitch.
+--   - When several edges fall on the same grid line, the closest one takes it and the others go to a finer grid (1/2, 1/4, ...).
+--   - Each track is handled separately.
+--
+--   Settings such as `STRENGTH` and `STRETCH` are at the top of the file. The grid's swing setting is ignored. Messages are in Japanese. SWS is not required.
+--
+--   ## 日本語
+--
 --   一音ずつ分割したメディアアイテムの境界を、一番近いグリッド線に合わせます。
---   ・隣り合うアイテムの境界は1つの境界として動かすので、隙間や余計な重なりができません
---   ・分割時のクロスフェード（重なり）は長さを保ちます
---   ・中身は新しい長さに合わせてタイムストレッチします（音程は維持）
---   ・複数の境界が同じグリッド線に集まる短い音は、一番近い境界だけをその線に置き、
---     残りは 1/2, 1/4 ... と細かくしたグリッドに置きます
---   ・トラックごとに処理します。グリッドのスウィング設定は反映されません
---   SWS拡張は不要です。
+--
+--   - 隣り合うアイテムの境界は1つの境界として動かすので、隙間や余計な重なりができません
+--   - 分割時のクロスフェード（重なり）は長さを保ちます
+--   - 中身は新しい長さに合わせてタイムストレッチします（音程は維持）
+--   - 複数の境界が同じグリッド線に集まる短い音は、一番近い境界だけをその線に置き、残りは 1/2, 1/4 ... と細かくしたグリッドに置きます
+--   - トラックごとに処理します
+--
+--   `STRENGTH` や `STRETCH` などの設定はファイルの先頭にあります。グリッドのスウィング設定は反映されません。SWS拡張は不要です。
 
 ---------------------------------------------------------------------
 -- 設定

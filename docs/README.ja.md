@@ -1,24 +1,24 @@
 # REAPER scripts
 
-[English](README.md) | 日本語
+[English](../README.md) | 日本語
 
 台詞やボーカルを一音ずつ切って、曲のグリッドに乗せるための REAPER 用 Lua スクリプト（ReaScript）です。
 SWS 拡張などの追加インストールは不要です。REAPER 7.81（Windows）で作成しました。
 
 | スクリプト | できること |
 |---|---|
-| [auto sentence mixing.lua](auto%20sentence%20mixing.lua) | 台詞のアイテムを一音ずつ自動で分割し、グリッドに乗せて並べる |
-| [Quantize selected items to grid.lua](Quantize%20selected%20items%20to%20grid.lua) | すでに一音ずつ分割してあるアイテムの境界を、一番近いグリッド線に合わせる |
+| [auto sentence mixing.lua](../auto%20sentence%20mixing.lua) | 台詞のアイテムを一音ずつ自動で分割し、グリッドに乗せて並べる |
+| [quantize selected items.lua](../quantize%20selected%20items.lua) | すでに一音ずつ分割してあるアイテムの境界を、一番近いグリッド線に合わせる |
 
 ## サンプル音声
 
 最初は消音になっています。スピーカーのアイコンを押すと音が出ます。
 
-**処理前** … 元の台詞を、そのまま曲に重ねたもの（[before_audio.wav](before_audio.wav)）
+**処理前** … 元の台詞を、そのまま曲に重ねたもの（[before_audio.wav](audio/before_audio.wav)）
 
 https://github.com/user-attachments/assets/61c4005c-2317-470e-b31c-521ee686a0d5
 
-**処理後** … `auto sentence mixing.lua` を1回実行しただけの結果。手直しなし（[after_audio_v2.wav](after_audio_v2.wav)）
+**処理後** … `auto sentence mixing.lua` を1回実行しただけの結果。手直しなし（[after_audio_v2.wav](audio/after_audio_v2.wav)）
 
 https://github.com/user-attachments/assets/b9d7ad63-827d-4876-9a3e-bddb39507765
 
@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/b9d7ad63-827d-4876-9a3e-bddb39507765
 
 音の変化だけを見て分割しています。AI や音声認識は使っていないので、何と言っているかは判断していません。
 
-![1つの台詞が分割される3段階。声のある部分を探し、音の始まりを探し、グリッドに合わせて伸縮する](docs/how-it-works.ja.svg)
+![1つの台詞が分割される3段階。声のある部分を探し、音の始まりを探し、グリッドに合わせて伸縮する](images/how-it-works.ja.svg)
 
 1. **音を読み取る** … 5ミリ秒ごとに、32 の周波数帯の音量を測ります。
 2. **声のある部分を探す** … 0.1秒以上の無音で区切ります。息のようにとても小さい音だけの部分は除きます。
@@ -68,7 +68,7 @@ https://github.com/user-attachments/assets/b9d7ad63-827d-4876-9a3e-bddb39507765
 検出の設定は、少数の日本語の台詞と BPM 150 の曲で調整しています。
 BGM やノイズの入った音声では、分割の精度が下がることがあります。
 
-## Quantize selected items to grid.lua
+## quantize selected items.lua
 
 分割済みのアイテムをまとめて選択して実行します。隣り合うアイテムの境界を1つの境界として動かすので、
 隙間や余計な重なりができません。分割時のクロスフェードは長さを保ちます。

@@ -1,10 +1,11 @@
-# スクリプト、README、説明用の図とサンプル音声以外（プロジェクトや元の音声など）は載せない
+# スクリプト、README、docs の図とサンプル音声以外（プロジェクトや元の音声など）は載せない
 *
-!.gitignore
-!README.md
-!README.ja.md
-!*.lua
-!docs/
-!docs/*.svg
-!/before_audio.wav
-!/after_audio_v2.wav
+!/.gitignore
+!/README.md
+!/*.lua
+!/docs/
+!/docs/README.ja.md
+!/docs/audio/
+!/docs/audio/*.wav
+!/docs/images/
+!/docs/images/*.svg

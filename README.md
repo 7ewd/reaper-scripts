@@ -1,6 +1,6 @@
 # REAPER scripts
 
-English | [日本語](README.ja.md)
+English | [日本語](docs/README.ja.md)
 
 Lua scripts (ReaScripts) for REAPER that cut dialogue or vocals into single syllables and put them on the song's grid.
 No SWS or other extensions are needed. Made with REAPER 7.81 on Windows.
@@ -8,7 +8,7 @@ No SWS or other extensions are needed. Made with REAPER 7.81 on Windows.
 | Script | What it does |
 |---|---|
 | [auto sentence mixing.lua](auto%20sentence%20mixing.lua) | Splits dialogue items into syllables automatically and lines them up on the grid |
-| [Quantize selected items to grid.lua](Quantize%20selected%20items%20to%20grid.lua) | Moves the edges of items you have already split to the nearest grid lines |
+| [quantize selected items.lua](quantize%20selected%20items.lua) | Moves the edges of items you have already split to the nearest grid lines |
 
 The comments and messages inside the scripts are in Japanese.
 
@@ -16,11 +16,11 @@ The comments and messages inside the scripts are in Japanese.
 
 The players start muted. Click the speaker icon to turn the sound on.
 
-**Before:** the original dialogue placed over the song ([before_audio.wav](before_audio.wav))
+**Before:** the original dialogue placed over the song ([before_audio.wav](docs/audio/before_audio.wav))
 
 https://github.com/user-attachments/assets/61c4005c-2317-470e-b31c-521ee686a0d5
 
-**After:** the result of running `auto sentence mixing.lua` once, with no manual edits ([after_audio_v2.wav](after_audio_v2.wav))
+**After:** the result of running `auto sentence mixing.lua` once, with no manual edits ([after_audio_v2.wav](docs/audio/after_audio_v2.wav))
 
 https://github.com/user-attachments/assets/b9d7ad63-827d-4876-9a3e-bddb39507765
 
@@ -44,7 +44,7 @@ Long silences inside a sentence are shortened, and the last syllable keeps its n
 
 The script looks only at the sound. It uses no AI or speech recognition, so it does not know which words are spoken.
 
-![The three stages of splitting one line: finding the voice, finding where each sound begins, and stretching the pieces onto the grid](docs/how-it-works.en.svg)
+![The three stages of splitting one line: finding the voice, finding where each sound begins, and stretching the pieces onto the grid](docs/images/how-it-works.en.svg)
 
 1. **Read the sound.** The loudness of 32 frequency bands is measured every 5 ms.
 2. **Find the voice.** A silence of 0.1 s or longer separates two stretches of voice. Very quiet stretches, such as breaths, are dropped.
@@ -71,7 +71,7 @@ If the result would run into the next item on the track, the script squeezes it 
 Detection was tuned on a few lines of Japanese dialogue and a song at 150 BPM.
 Splitting may be less accurate for other languages, or for audio with background music or noise.
 
-## Quantize selected items to grid.lua
+## quantize selected items.lua
 
 Select all of the split items and run the script. The edge shared by two neighbouring items moves as one,
 so no gaps or extra overlaps appear. Crossfades made when splitting keep their length.

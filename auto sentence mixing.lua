@@ -1,20 +1,34 @@
--- @description Auto split dialogue into syllables and place them on the beat
+-- @description auto sentence mixing
+-- @author 7ewd
 -- @version 1.1
 -- @about
+--   # auto sentence mixing
+--
+--   Splits dialogue items into single syllables and lines them up on the grid.
+--
+--   1. Place each dialogue item on the grid line where it should start.
+--   2. Select only the dialogue items and run the script. Several can be selected; do not select the song.
+--
+--   - Silence at both ends and breaths after the last word are removed.
+--   - The start of each sound is detected, and the item is split there. No AI or speech recognition is used.
+--   - Each sound gets a number of grid steps based on its length and is time-stretched to fill them, keeping its pitch.
+--   - Long silences inside a line are shortened. The last sound keeps its natural length.
+--
+--   Settings such as `SPEED` and `DETAIL` are at the top of the file. The grid's swing setting is ignored. Messages are in Japanese. SWS is not required.
+--
+--   ## 日本語
+--
 --   選択した台詞アイテムを一音ずつ自動で分割し、グリッドに乗せて並べます。
 --
---   使い方
---   1. 台詞のアイテムを、開始したいグリッド線に置く（曲のアイテムは選択しない）
---   2. 台詞のアイテムを選択して実行する（複数選択できます）
+--   1. 台詞のアイテムを、開始したいグリッド線に置く
+--   2. 台詞のアイテムだけを選択して実行する（複数選択可。曲のアイテムは選択しない）
 --
---   処理の流れ
---   ・先頭と末尾の無音、語尾のあとの息を取り除く
---   ・音の立ち上がりを検出して一音ずつ分割する
---   ・各音に、元の長さに応じたマス数（1マス = グリッド線1本分）を割り当てる
---   ・音程を保ったままタイムストレッチして、隙間なく並べる
---   ・文の途中の長い無音は短く詰める。語尾は自然な長さのまま残す
+--   - 先頭と末尾の無音、語尾のあとの息を取り除きます
+--   - 音の立ち上がりを検出して一音ずつ分割します。AIや音声認識は使いません
+--   - 各音に長さに応じたマス数を割り当て、音程を保ったままタイムストレッチして並べます
+--   - 文の途中の長い無音は短く詰めます。語尾は自然な長さのまま残します
 --
---   グリッドのスウィング設定は反映されません。SWS拡張は不要です。
+--   `SPEED` や `DETAIL` などの設定はファイルの先頭にあります。グリッドのスウィング設定は反映されません。SWS拡張は不要です。
 
 ---------------------------------------------------------------------
 -- 設定
