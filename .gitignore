@@ -6,6 +6,5 @@
 !*.lua
 !docs/
 !docs/*.svg
-!docs/*.mp4
 !/before_audio.wav
 !/after_audio_v2.wav

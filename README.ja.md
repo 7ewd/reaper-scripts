@@ -12,10 +12,15 @@ SWS 拡張などの追加インストールは不要です。REAPER 7.81（Windo
 
 ## サンプル音声
 
-| ファイル | 内容 |
-|---|---|
-| [before_audio.wav](before_audio.wav) | 元の台詞を、そのまま曲に重ねたもの |
-| [after_audio_v2.wav](after_audio_v2.wav) | `auto sentence mixing.lua` を1回実行しただけの結果（手直しなし） |
+最初は消音になっています。スピーカーのアイコンを押すと音が出ます。
+
+**処理前** … 元の台詞を、そのまま曲に重ねたもの（[before_audio.wav](before_audio.wav)）
+
+https://github.com/user-attachments/assets/61c4005c-2317-470e-b31c-521ee686a0d5
+
+**処理後** … `auto sentence mixing.lua` を1回実行しただけの結果。手直しなし（[after_audio_v2.wav](after_audio_v2.wav)）
+
+https://github.com/user-attachments/assets/b9d7ad63-827d-4876-9a3e-bddb39507765
 
 ## インストール
 

@@ -14,10 +14,15 @@ The comments and messages inside the scripts are in Japanese.
 
 ## Samples
 
-| File | Contents |
-|---|---|
-| [before_audio.wav](before_audio.wav) | The original dialogue placed over the song |
-| [after_audio_v2.wav](after_audio_v2.wav) | The result of running `auto sentence mixing.lua` once, with no manual edits |
+The players start muted. Click the speaker icon to turn the sound on.
+
+**Before:** the original dialogue placed over the song ([before_audio.wav](before_audio.wav))
+
+https://github.com/user-attachments/assets/61c4005c-2317-470e-b31c-521ee686a0d5
+
+**After:** the result of running `auto sentence mixing.lua` once, with no manual edits ([after_audio_v2.wav](after_audio_v2.wav))
+
+https://github.com/user-attachments/assets/b9d7ad63-827d-4876-9a3e-bddb39507765
 
 ## Installation
 
